@@ -1865,6 +1865,64 @@ function="World.EnvPreset"
     </menu>
     <menu
      create_jump_keys="true"
+     label="LIVEBEATZONE"
+     name="LIVEBEATZONE"
+     tear_off="true">
+        <menu_item_check
+         label="DJ Quick Tools..."
+         name="LBZ_DJ_Tools">
+            <menu_item_check.on_check
+             function="Floater.Visible"
+             parameter="lbz_dj_tools" />
+            <menu_item_check.on_click
+             function="Floater.ToggleOrBringToFront"
+             parameter="lbz_dj_tools" />
+        </menu_item_check>
+        <menu_item_check
+         label="Club &amp; Host Security Tools..."
+         name="LBZ_Club_Tools">
+            <menu_item_check.on_check
+             function="Floater.Visible"
+             parameter="lbz_club_tools" />
+            <menu_item_check.on_click
+             function="Floater.ToggleOrBringToFront"
+             parameter="lbz_club_tools" />
+        </menu_item_check>
+        <menu_item_check
+         label="Creator &amp; Photo Tools..."
+         name="LBZ_Creator_Tools">
+            <menu_item_check.on_check
+             function="Floater.Visible"
+             parameter="lbz_creator_tools" />
+            <menu_item_check.on_click
+             function="Floater.ToggleOrBringToFront"
+             parameter="lbz_creator_tools" />
+        </menu_item_check>
+        <menu_item_separator/>
+        <menu_item_call
+         label="LBZ Cockpit OS (Web)..."
+         name="LBZ_Cockpit_OS">
+            <menu_item_call.on_click
+             function="PromptShowURL"
+             parameter="WebLaunchExternalTarget,https://www.livebeatzone.com/bar/beta/" />
+        </menu_item_call>
+        <menu_item_call
+         label="LBZ 5G Phone..."
+         name="LBZ_5G_Phone">
+            <menu_item_call.on_click
+             function="PromptShowURL"
+             parameter="WebLaunchExternalTarget,https://www.livebeatzone.com/phone/" />
+        </menu_item_call>
+        <menu_item_call
+         label="LBZ AzuraCast Radio Panel..."
+         name="LBZ_Radio_Panel">
+            <menu_item_call.on_click
+             function="PromptShowURL"
+             parameter="WebLaunchExternalTarget,https://www.livebeatzone.com/" />
+        </menu_item_call>
+    </menu>
+    <menu
+     create_jump_keys="true"
      label="Help"
      name="Help"
      tear_off="true">

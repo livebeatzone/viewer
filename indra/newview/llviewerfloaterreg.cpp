@@ -325,6 +325,7 @@ void LLViewerFloaterReg::registerFloaters()
     {
         return;
     }
+
     // *NOTE: Please keep these alphabetized for easier merges
 
     LLFloaterAboutUtil::registerFloater();
@@ -525,6 +526,11 @@ void LLViewerFloaterReg::registerFloaters()
     LLFloaterReg::add("whitelist_entry", "floater_whitelist_entry.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterWhiteListEntry>);
     LLFloaterReg::add("window_size", "floater_window_size.xml", &LLFloaterReg::build<LLFloaterWindowSize>);
     LLFloaterReg::add("world_map", "floater_world_map.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloaterWorldMap>);
+
+    // LIVEBEATZONE Quick Dock Floaters
+    LLFloaterReg::add("lbz_dj_tools", "floater_lbz_dj.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloater>);
+    LLFloaterReg::add("lbz_club_tools", "floater_lbz_club.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloater>);
+    LLFloaterReg::add("lbz_creator_tools", "floater_lbz_creator.xml", (LLFloaterBuildFunc)&LLFloaterReg::build<LLFloater>);
 
     // *NOTE: Please keep these alphabetized for easier merges
 

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ height="320"
+ layout="topleft"
+ name="lbz_dj_tools"
+ save_rect="true"
+ title="LIVEBEATZONE — DJ QUICK TOOLS"
+ width="340">
+  <panel
+   border="true"
+   bg_alpha_color="DkGray"
+   bg_opaque_color="DkGray"
+   background_visible="true"
+   follows="left|top|right"
+   height="96"
+   left="10"
+   name="dj_stream_panel"
+   top="26"
+   width="320">
+    <text
+     follows="left|top"
+     font="SansSerifBold"
+     height="18"
+     left="10"
+     name="dj_stream_header"
+     text_color="EmphasisColor"
+     top="8"
+     width="300">
+      STREAM &amp; AUDIO CONTROLS
+    </text>
+    <check_box
+     control_name="AudioStreamingMusic"
+     follows="left|top"
+     height="18"
+     label="Enable Parcel Music Stream"
+     left="10"
+     name="dj_stream_enable"
+     top="30"
+     width="220" />
+    <slider
+     control_name="AudioLevelMusic"
+     decimal_digits="2"
+     follows="left|top|right"
+     height="18"
+     increment="0.05"
+     initial_value="0.5"
+     label="Stream Volume"
+     label_width="95"
+     left="10"
+     max_val="1.0"
+     min_val="0.0"
+     name="dj_stream_volume"
+     show_text="true"
+     top="56"
+     width="300" />
+  </panel>
+
+  <panel
+   border="true"
+   bg_alpha_color="DkGray"
+   bg_opaque_color="DkGray"
+   background_visible="true"
+   follows="left|top|right"
+   height="118"
+   left="10"
+   name="dj_crowd_panel"
+   top="130"
+   width="320">
+    <text
+     follows="left|top"
+     font="SansSerifBold"
+     height="18"
+     left="10"
+     name="dj_crowd_header"
+     text_color="EmphasisColor"
+     top="8"
+     width="300">
+      CROWD / FESTIVAL FPS OPTIMIZER
+    </text>
+    <slider
+     control_name="RenderFarClip"
+     decimal_digits="0"
+     follows="left|top|right"
+     height="18"
+     increment="8"
+     initial_value="96"
+     label="Draw Distance"
+     label_width="95"
+     left="10"
+     max_val="512"
+     min_val="32"
+     name="dj_draw_distance"
+     show_text="true"
+     top="32"
+     width="300" />
+    <slider
+     control_name="RenderAvatarMaxComplexity"
+     decimal_digits="0"
+     follows="left|top|right"
+     height="18"
+     increment="10000"
+     initial_value="150000"
+     label="Max Complexity"
+     label_width="95"
+     left="10"
+     max_val="350000"
+     min_val="20000"
+     name="dj_max_complexity"
+     show_text="true"
+     top="60"
+     width="300" />
+    <slider
+     control_name="RenderAvatarMaxNonImpostors"
+     decimal_digits="0"
+     follows="left|top|right"
+     height="18"
+     increment="1"
+     initial_value="15"
+     label="Max Full Avatars"
+     label_width="95"
+     left="10"
+     max_val="65"
+     min_val="4"
+     name="dj_max_avatars"
+     show_text="true"
+     top="88"
+     width="300" />
+  </panel>
+
+  <button
+   follows="left|top"
+   height="26"
+   label="Parcel Stream Settings"
+   left="10"
+   name="dj_parcel_btn"
+   top="258"
+   width="155">
+    <button.commit_callback
+     function="Floater.ToggleOrBringToFront"
+     parameter="about_land" />
+  </button>
+  <button
+   follows="right|top"
+   height="26"
+   label="LBZ Radio Panel"
+   left="175"
+   name="dj_azura_btn"
+   top="258"
+   width="155">
+    <button.commit_callback
+     function="PromptShowURL"
+     parameter="WebLaunchExternalTarget,https://www.livebeatzone.com/" />
+  </button>
+</floater>

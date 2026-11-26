@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ height="300"
+ layout="topleft"
+ name="lbz_creator_tools"
+ save_rect="true"
+ title="LIVEBEATZONE — CREATOR &amp; PHOTO TOOLS"
+ width="340">
+  <panel
+   border="true"
+   bg_alpha_color="DkGray"
+   bg_opaque_color="DkGray"
+   background_visible="true"
+   follows="left|top|right"
+   height="118"
+   left="10"
+   name="creator_photo_panel"
+   top="26"
+   width="320">
+    <text
+     follows="left|top"
+     font="SansSerifBold"
+     height="18"
+     left="10"
+     name="creator_photo_header"
+     text_color="EmphasisColor"
+     top="8"
+     width="300">
+      MINI PHOTOTOOLS &amp; LIGHTING
+    </text>
+    <check_box
+     control_name="RenderDepthOfField"
+     follows="left|top"
+     height="18"
+     label="Enable Depth of Field (DoF)"
+     left="10"
+     name="creator_dof_check"
+     top="30"
+     width="220" />
+    <check_box
+     control_name="DisableCameraConstraints"
+     follows="left|top"
+     height="18"
+     label="Unlock Camera Constraints (Free Cam)"
+     left="10"
+     name="creator_cam_unlock"
+     top="52"
+     width="260" />
+    <button
+     follows="left|top"
+     height="26"
+     label="Personal Lighting (EEP)"
+     left="10"
+     name="creator_eep_btn"
+     top="80"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="env_adjust_snapshot" />
+    </button>
+    <button
+     follows="right|top"
+     height="26"
+     label="Quick Snapshot"
+     left="164"
+     name="creator_snap_btn"
+     top="80"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="snapshot" />
+    </button>
+  </panel>
+
+  <panel
+   border="true"
+   bg_alpha_color="DkGray"
+   bg_opaque_color="DkGray"
+   background_visible="true"
+   follows="left|top|right"
+   height="126"
+   left="10"
+   name="creator_build_panel"
+   top="154"
+   width="320">
+    <text
+     follows="left|top"
+     font="SansSerifBold"
+     height="18"
+     left="10"
+     name="creator_build_header"
+     text_color="EmphasisColor"
+     top="8"
+     width="300">
+      BUILD, CAMERA &amp; PERFORMANCE
+    </text>
+    <button
+     follows="left|top"
+     height="26"
+     label="Camera Controls"
+     left="10"
+     name="creator_cam_btn"
+     top="34"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="camera" />
+    </button>
+    <button
+     follows="right|top"
+     height="26"
+     label="Inspect Object"
+     left="164"
+     name="creator_inspect_btn"
+     top="34"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="inspect" />
+    </button>
+    <button
+     follows="left|top"
+     height="26"
+     label="Performance / FPS"
+     left="10"
+     name="creator_perf_btn"
+     top="68"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="performance" />
+    </button>
+    <button
+     follows="right|top"
+     height="26"
+     label="Statistics Bar"
+     left="164"
+     name="creator_stats_btn"
+     top="68"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="stats" />
+    </button>
+  </panel>
+</floater>

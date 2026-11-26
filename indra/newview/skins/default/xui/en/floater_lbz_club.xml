@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<floater
+ positioning="centered"
+ legacy_header_height="18"
+ height="330"
+ layout="topleft"
+ name="lbz_club_tools"
+ save_rect="true"
+ title="LIVEBEATZONE — CLUB &amp; HOST TOOLS"
+ width="340">
+  <!-- Framed Club Security Block: Freeze / Eject / Ban -->
+  <panel
+   border="true"
+   border_thickness="2"
+   bg_alpha_color="DkGray"
+   bg_opaque_color="DkGray"
+   background_visible="true"
+   follows="left|top|right"
+   height="112"
+   left="10"
+   name="club_security_frame"
+   top="26"
+   width="320">
+    <text
+     follows="left|top"
+     font="SansSerifBold"
+     height="18"
+     left="10"
+     name="club_security_title"
+     text_color="ClubDangerFrame"
+     top="8"
+     width="300">
+      CLUB SECURITY FRAME (FREEZE / EJECT / BAN)
+    </text>
+    <text
+     follows="left|top"
+     font="SansSerifSmall"
+     height="16"
+     left="10"
+     name="club_security_hint"
+     text_color="SilverAccent"
+     top="26"
+     width="300">
+      Select target avatar or manage parcel ban list:
+    </text>
+    <button
+     follows="left|top"
+     height="26"
+     label="FREEZE"
+     left="10"
+     name="club_freeze_btn"
+     top="48"
+     width="96">
+      <button.commit_callback
+       function="Avatar.Freeze" />
+    </button>
+    <button
+     follows="left|top"
+     height="26"
+     label="EJECT"
+     left="112"
+     name="club_eject_btn"
+     top="48"
+     width="96">
+      <button.commit_callback
+       function="Avatar.Eject" />
+    </button>
+    <button
+     follows="left|top"
+     height="26"
+     label="BAN / LAND"
+     left="214"
+     name="club_ban_btn"
+     top="48"
+     width="96">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="about_land" />
+    </button>
+    <button
+     follows="left|top|right"
+     height="22"
+     label="Mute / Block Selected Avatar"
+     left="10"
+     name="club_mute_btn"
+     top="80"
+     width="300">
+      <button.commit_callback
+       function="Avatar.Mute" />
+    </button>
+  </panel>
+
+  <!-- Event Radar & Lag Diagnostics -->
+  <panel
+   border="true"
+   bg_alpha_color="DkGray"
+   bg_opaque_color="DkGray"
+   background_visible="true"
+   follows="left|top|right"
+   height="84"
+   left="10"
+   name="club_radar_panel"
+   top="146"
+   width="320">
+    <text
+     follows="left|top"
+     font="SansSerifBold"
+     height="18"
+     left="10"
+     name="club_radar_title"
+     text_color="EmphasisColor"
+     top="8"
+     width="300">
+      EVENT RADAR &amp; LAG MONITOR
+    </text>
+    <button
+     follows="left|top"
+     height="26"
+     label="Nearby Guests"
+     left="10"
+     name="club_people_btn"
+     top="34"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="people" />
+    </button>
+    <button
+     follows="right|top"
+     height="26"
+     label="Lag Meter"
+     left="164"
+     name="club_lag_btn"
+     top="34"
+     width="146">
+      <button.commit_callback
+       function="Floater.ToggleOrBringToFront"
+       parameter="lagmeter" />
+    </button>
+  </panel>
+
+  <!-- LiveBeatZone Ecosystem Shortcuts -->
+  <panel
+   border="true"
+   bg_alpha_color="DkGray"
+   bg_opaque_color="DkGray"
+   background_visible="true"
+   follows="left|top|right"
+   height="82"
+   left="10"
+   name="club_lbz_panel"
+   top="238"
+   width="320">
+    <text
+     follows="left|top"
+     font="SansSerifBold"
+     height="18"
+     left="10"
+     name="club_lbz_title"
+     text_color="EmphasisColor"
+     top="8"
+     width="300">
+      LIVEBEATZONE ECOSYSTEM
+    </text>
+    <button
+     follows="left|top"
+     height="26"
+     label="LBZ Cockpit OS"
+     left="10"
+     name="club_cockpit_btn"
+     top="34"
+     width="146">
+      <button.commit_callback
+       function="PromptShowURL"
+       parameter="WebLaunchExternalTarget,https://www.livebeatzone.com/bar/beta/" />
+    </button>
+    <button
+     follows="right|top"
+     height="26"
+     label="LBZ 5G Phone"
+     left="164"
+     name="club_phone_btn"
+     top="34"
+     width="146">
+      <button.commit_callback
+       function="PromptShowURL"
+       parameter="WebLaunchExternalTarget,https://www.livebeatzone.com/phone/" />
+    </button>
+  </panel>
+</floater>
