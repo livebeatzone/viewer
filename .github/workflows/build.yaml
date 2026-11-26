@@ -10,10 +10,6 @@ on:
           - velopack
           - nsis
         default: 'velopack'
-  pull_request:
-  push:
-    branches: ["main", "release/*", "project/*"]
-    tags: ["Second_Life*"]
 
 jobs:
   # The whole point of the setup job is that we want to set variables once

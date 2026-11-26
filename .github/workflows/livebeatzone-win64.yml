@@ -1,0 +1,142 @@
+name: LIVEBEATZONE Windows x64 Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["develop", "main"]
+
+jobs:
+  build-win64:
+    name: Build LIVEBEATZONE (Windows x64)
+    runs-on: windows-2022
+    env:
+      AUTOBUILD_ADDRSIZE: 64
+      AUTOBUILD_BUILD_ID: ${{ github.run_id }}
+      AUTOBUILD_CONFIGURATION: ReleaseOS
+      AUTOBUILD_INSTALLABLE_CACHE: ${{ github.workspace }}/.autobuild-installables
+      AUTOBUILD_VARIABLES_FILE: ${{ github.workspace }}/.build-variables/variables
+      AUTOBUILD_VCS_INFO: "true"
+      AUTOBUILD_VSVER: "170"
+      BUGSPLAT_DB: ""
+      build_log_dir: ${{ github.workspace }}/.logs
+      build_viewer: true
+      build_tests: false
+      BUILDSCRIPTS_SHARED: ${{ github.workspace }}/.shared
+      BUILDSCRIPTS_SUPPORT_FUNCTIONS: ${{ github.workspace }}/buildscripts_support_functions
+      GIT_REF: ${{ github.head_ref || github.ref }}
+      LL_SKIP_REQUIRE_SYSROOT: 1
+      LOGFAIL: DEBUG
+      master_message_template_checkout: ${{ github.workspace }}/.master-message-template
+      variants: ReleaseOS
+      autobuild_configure_parameters: ""
+
+    steps:
+      - name: Checkout LIVEBEATZONE viewer
+        uses: actions/checkout@v7
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Checkout Linden Lab build variables
+        uses: actions/checkout@v7
+        with:
+          repository: secondlife/build-variables
+          ref: master
+          path: .build-variables
+
+      - name: Checkout master-message-template
+        uses: actions/checkout@v7
+        with:
+          repository: secondlife/master-message-template
+          path: .master-message-template
+
+      - name: Install autobuild and llsd
+        run: pip3 install autobuild llsd
+
+      - name: Cache autobuild packages
+        uses: actions/cache@v6
+        with:
+          path: .autobuild-installables
+          key: Windows-64-ReleaseOS-Viewer-${{ hashFiles('autobuild.xml') }}
+          restore-keys: |
+            Windows-64-ReleaseOS-Viewer-
+            Windows-64-ReleaseOS-
+            Windows-64-
+
+      - name: Build LIVEBEATZONE Windows x64
+        id: build
+        shell: bash
+        env:
+          AUTOBUILD_VCS_BRANCH: ${{ github.ref_name }}
+          RUNNER_OS: Windows
+        run: |
+          set -x
+          mkdir -p "$build_log_dir"
+          mkdir -p "$BUILDSCRIPTS_SHARED/packages/lib/python"
+          source "$BUILDSCRIPTS_SUPPORT_FUNCTIONS"
+
+          native_path() { cygpath --windows "$1"; }
+          shell_path()  { cygpath --unix "$1"; }
+
+          finalize()
+          {
+            case "$1" in
+              true|0)
+                record_success "Build Succeeded"
+                ;;
+              *)
+                record_failure "Build Failed with $1"
+                ;;
+            esac
+          }
+          initialize_build() { echo "initialize_build"; }
+          initialize_version() { export revision="$AUTOBUILD_BUILD_ID"; }
+          python_cmd()
+          {
+              if [[ "x${1:0:1}" == "x-" ]]
+              then
+                   "$(shell_path "$PYTHON_COMMAND")" "$@"
+              elif [[ "$(basename "$1")" == "codeticket.py" ]]
+              then
+                   echo "## $@"
+              else
+                   local script="$1"
+                   shift
+                   "$(shell_path "$PYTHON_COMMAND")" "$(native_path "$script")" "$@"
+              fi
+          }
+          repo_branch() { echo "$AUTOBUILD_VCS_BRANCH"; }
+          record_dependencies_graph() { echo "Skipping dependency graph"; }
+          sleep() { echo "Not sleeping for $1 seconds"; }
+
+          export -f native_path shell_path finalize initialize_build initialize_version
+          export -f python_cmd repo_branch record_dependencies_graph sleep
+
+          export arch=$(uname | cut -b-6)
+          [[ "$arch" == "MINGW6" ]] && arch=CYGWIN
+          export AUTOBUILD="$(which autobuild)"
+
+          export viewer_channel="LIVEBEATZONE"
+          echo "viewer_channel=$viewer_channel" >> "$GITHUB_OUTPUT"
+
+          export PYTHON="$(native_path "$(which python)")"
+          echo "Python location: $PYTHON"
+          export PYTHON_COMMAND="$PYTHON"
+          export PYTHON_COMMAND_NATIVE="$(native_path "$PYTHON_COMMAND")"
+
+          ./build.sh
+
+          # Locate the generated NSIS installer .exe
+          INSTALLER_PATH=$(find build-vc170-64/newview/ReleaseOS -maxdepth 1 -type f -name "*Setup.exe" | head -n 1)
+          echo "Found installer: $INSTALLER_PATH"
+          echo "installer_path=$INSTALLER_PATH" >> "$GITHUB_OUTPUT"
+
+      - name: Upload LIVEBEATZONE Windows x64 Installer
+        if: steps.build.outputs.installer_path != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: LIVEBEATZONE-Windows-x64-Installer
+          path: ${{ steps.build.outputs.installer_path }}
+          retention-days: 30
