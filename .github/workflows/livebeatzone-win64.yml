@@ -5,6 +5,10 @@ on:
   push:
     branches: ["develop", "main"]
 
+concurrency:
+  group: livebeatzone-win64-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-win64:
     name: Build LIVEBEATZONE (Windows x64)
@@ -128,9 +132,13 @@ jobs:
 
           ./build.sh
 
-          # Locate the generated NSIS installer .exe
-          INSTALLER_PATH=$(find build-vc170-64/newview/ReleaseOS -maxdepth 1 -type f -name "*Setup.exe" | head -n 1)
+          # Locate the generated NSIS installer .exe (Release or ReleaseOS)
+          INSTALLER_PATH=$(find build-vc170-64/newview -maxdepth 2 -type f -name "*Setup.exe" | head -n 1)
           echo "Found installer: $INSTALLER_PATH"
+          if [ -z "$INSTALLER_PATH" ]; then
+            echo "ERROR: Setup.exe not found!"
+            exit 1
+          fi
           echo "installer_path=$INSTALLER_PATH" >> "$GITHUB_OUTPUT"
 
       - name: Upload LIVEBEATZONE Windows x64 Installer
